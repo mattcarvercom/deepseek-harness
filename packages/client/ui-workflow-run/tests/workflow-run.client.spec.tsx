@@ -374,6 +374,8 @@ function panelProps(data: WorkflowRunChatData, sessions = listState(), openSessi
     inspectRequest: () => {},
     forkAt: () => {},
     loadImage: () => Promise.reject(new Error('not used')),
+    textHighlight: undefined,
+    setTextHighlight: () => {},
     openSession,
     t: makeTranslate(zh),
   }
