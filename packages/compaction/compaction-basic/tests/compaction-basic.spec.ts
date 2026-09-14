@@ -3842,6 +3842,64 @@ describe('automatic listener and loader composition', () => {
     expect(warnings).toContainEqual(expect.stringContaining('retrying from the replacement surface'))
   })
 
+  it('preserves the original overflow error when a compaction pass leaves the surface over threshold', async () => {
+    const ctx = createContext(1_000)
+    const warnings: string[] = []
+    ctx.logger.warn = ((message: string) => void warnings.push(message)) as typeof ctx.logger.warn
+    const compact = new TestCompactionEngine(ctx, {
+      thresholdRatio: 0.8,
+      retainTokens: 80,
+      headroomTokens: 0,
+      maxTokens: 200,
+    })
+    const session = await conversation(ctx, 2)
+    // The newest user input alone exceeds the routed target's threshold, so
+    // summarizing the answered history cannot bring the next request under it.
+    session.append('user/message', createUserMessage({
+      content: [{ type: 'text', text: 'unshrinkable input '.repeat(500) }],
+      source: { kind: 'user' },
+    }), { surfaceOp: 'append' })
+
+    expect(await recover(ctx, agent(session, MODEL), overflow())).toBe(false)
+    expect(session.surface.replaceGeneration).toBe(1)
+    expect(session.snapshotEvents().some(event => event.type === 'compaction/summary')).toBe(true)
+    expect(compact.calls).toHaveLength(1)
+    expect(warnings).toContainEqual(
+      expect.stringContaining('remains at or above its pressure threshold'),
+    )
+  })
+
+  it('retries overflow recovery when the post-compaction capacity is unknown', async () => {
+    const ctx = createContext(10_000)
+    vi.spyOn(ctx.llm, 'resolveModelInfo').mockImplementation((provider, model) => Promise.resolve({
+      provider,
+      id: model,
+      name: model,
+    }))
+    void new TestCompactionEngine(ctx, {
+      thresholdRatio: 1,
+      retainTokens: 900,
+    })
+    const session = await conversation(ctx, 3)
+
+    expect(await recover(ctx, agent(session, MODEL), overflow())).toBe(true)
+    expect(session.surface.replaceGeneration).toBe(1)
+    expect(session.snapshotEvents().some(event => event.type === 'compaction/summary')).toBe(true)
+  })
+
+  it('retries overflow recovery when the post-compaction spec is invalid', async () => {
+    const ctx = createContext(10_000)
+    void new TestCompactionEngine(ctx, {
+      thresholdRatio: 0.5,
+      retainTokens: 5_000,
+    })
+    const session = await conversation(ctx, 3)
+
+    expect(await recover(ctx, agent(session, MODEL), overflow())).toBe(true)
+    expect(session.surface.replaceGeneration).toBe(1)
+    expect(session.snapshotEvents().some(event => event.type === 'compaction/summary')).toBe(true)
+  })
+
   it('lets cancellation win when summary throws after a durable prune', async () => {
     const ctx = createContext(10_000)
     const controller = new AbortController()
