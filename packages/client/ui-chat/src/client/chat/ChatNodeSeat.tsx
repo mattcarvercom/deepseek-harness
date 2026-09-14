@@ -7,13 +7,14 @@ import { hasAssistantReplyContent } from '../contract/assistant-content.ts'
 import type { ChatNode } from '../contract/chat-nodes.ts'
 import type { ChatNodeStore } from '../contract/snapshot.ts'
 import { isAtOrOutside } from '../contract/group-tree.ts'
+import type { ChatTextHighlight } from '../contract/store.ts'
 import { turnProcessAlwaysOpen } from '../contract/turn-process.ts'
 import { turnProcessOpen } from '../stores.ts'
 import { hiddenOrCollapsing } from './flow-motion.ts'
 import { stepRunsGrouped } from './step-process.ts'
 import css from './ChatView.module.css'
 
-interface ChatNodeSeatProps extends ChatNodeOwnerProps {
+interface ChatNodeSeatProps extends Omit<ChatNodeOwnerProps, 'textHighlight' | 'setTextHighlight'> {
   readonly nodeKey: string
   /** A replaced Builder must rebind keyed hooks even when references and keys survive. */
   readonly nodeStore: ChatNodeStore
@@ -130,11 +131,29 @@ export const ChatNodeSeat = memo(function ChatNodeSeat({
       disclosureReset.set(disclosureReset.getSnapshot() + 1)
     }
   }, [processMember, processHidden, wrapperRef, disclosureReset])
+<<<<<<< HEAD
   const turnOpen = routedNode?.location.kind === 'turn' || routedNode?.location.kind === 'step'
     ? routedNode.location.turn.status === 'open'
     : false
   const stepRunsGroupedHere = usePresentation(policy =>
     stepRunsGrouped(policy.stepGrouping, turnOpen, bottom === true && deferCollapse))
+=======
+  // A settled message highlights under its durable id; a generating step has
+  // none yet, so it highlights under its stable node key. The entry object is
+  // stable between store writes, so unchanged rows keep the same identity.
+  const highlightKey = routedNode?.kind === 'assistant-step'
+    ? routedNode.data.finalNode?.messageId ?? routedNode.key
+    : undefined
+  const textHighlight = useStore(state => highlightKey === undefined
+    ? undefined
+    : state.textHighlights.find(entry => entry.key === highlightKey)?.highlight)
+  const setTextHighlight = useCallback((
+    key: string,
+    highlight: ChatTextHighlight | undefined,
+  ) => {
+    actions.setTextHighlight(key, highlight)
+  }, [actions])
+>>>>>>> 79350c751 (feat(session): delete sessions from the web GUI)
   const owner = useMemo<ChatNodeOwnerProps | null>(() => node === undefined
     ? null
     : {
@@ -145,11 +164,18 @@ export const ChatNodeSeat = memo(function ChatNodeSeat({
       inspectRequest,
       forkAt,
       loadImage,
+      textHighlight,
+      setTextHighlight,
       turnProcess,
       stepRunsGrouped: stepRunsGroupedHere,
     }, [
+<<<<<<< HEAD
     node, groupPart, cwd, openFile, inspectCall, inspectRequest, forkAt,
     loadImage, turnProcess, stepRunsGroupedHere,
+=======
+    node, groupPart, cwd, openFile, inspectCall, forkAt,
+    loadImage, textHighlight, setTextHighlight, turnProcess,
+>>>>>>> 79350c751 (feat(session): delete sessions from the web GUI)
   ])
   if (routedNode === undefined || owner === null) return null
   // Runtime dispatch owns the correlation: every Node's discriminant is the
