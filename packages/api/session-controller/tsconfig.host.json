@@ -16,6 +16,7 @@
     "src/commands.ts",
     "src/fork-cut.ts",
     "src/control.ts",
+    "src/delete.ts",
     "src/history.ts",
     "src/history/controller.ts",
     "src/history/listener.ts",

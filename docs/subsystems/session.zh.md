@@ -1304,6 +1304,15 @@ resolveAgent(sessionId: SessionId): Promise<ApiSessionAgentResult>
 @Remote('fork') fork(request: SessionForkRequest): Promise<SessionForkValue>
 
 /**
+ * Permanently delete one Session: its live Agent is disposed, its stored
+ * log is destroyed, and its cache and workspace accounting are removed.
+ * The operation is not recoverable.
+ * @param request - the Session to delete.
+ * @returns the deletion receipt once every durable step committed.
+ */
+@Remote('delete') delete(request: SessionDeleteRequest): Promise<SessionDeleteValue>
+
+/**
  * Fork one Session into a live child for another Host API domain: observe the
  * source without resuming it, let `plan` choose the cut, child header fields,
  * and setup hooks, store the child, publish its Agent composed from the
