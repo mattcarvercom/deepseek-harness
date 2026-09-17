@@ -64,10 +64,10 @@ export interface ToolRowProps {
   read?: ReadCardModel | null | undefined
   /**
    * Image-card material for a call whose result is an image (derived by
-   * `imageCardModel`): thumbnails at the end of the collapsed row, the full
-   * gallery while expanded. Rendered through the `tool.call.images` slot, so the
-   * tool layer never imports an attachment implementation nor handles URL
-   * authorization.
+   * `imageCardModel` or `genericImageCardModel`): thumbnails at the end of the
+   * collapsed row, the full gallery while expanded. Rendered through the
+   * `tool.call.images` slot, so the tool layer never imports an attachment
+   * implementation nor handles URL authorization.
    */
   image?: ImageCardModel | null | undefined
   /**
@@ -380,7 +380,7 @@ export const ToolRow = memo(function ToolRow({
                       align: 'start',
                     })}
                     <div className={css.imageMeta}>
-                      <div>{imageBody.path}</div>
+                      <div>{imageBody.label}</div>
                       {imageBody.images.map(({ attachment }, index) => (
                         <div key={index}>
                           {attachment.originalDimensions === undefined
