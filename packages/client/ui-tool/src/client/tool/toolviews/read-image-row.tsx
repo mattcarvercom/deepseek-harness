@@ -13,24 +13,24 @@ import { CONVERSATION_NS as NS } from '../../locale.ts'
 
 /**
  * read_image row: the read-family chrome with the durably committed image as the
- * row's collapsed-by-default card body, rendered through the `tool.call.images`
- * slot this entry declares.
+ * row's collapsed-by-default card body, rendered through the chat node's
+ * `tool.call.images` dispatcher.
  */
 export function ReadImageRow(props: ReadImageRowProps) {
-  const { block, renderSlot, loadImage } = props
+  const { block, renderImages, loadImage } = props
   const { getTriggerProps } = props.useContextMenu()
   return readFamilyRow(props, {
     image: imageCardModel(block),
-    renderSlot,
+    renderSlot: renderImages,
     loadImage,
   }, getTriggerProps)
 }
 
 /**
  * The read_image row as a plain registrant plugin following the atomic Tool-view
- * declaration across independent activation and reload lifetimes. Declaring
- * `tool.call.images` as a child slot authorizes this entry's `renderSlot` to
- * dispatch the gallery.
+ * declaration across independent activation and reload lifetimes. It claims only
+ * the keyed `read_image` view; the `tool.call.images` declaration lives on the
+ * `tool-call` chat node and reaches this row through owner props.
  */
 export const readImageToolview = {
   name: 'read-image-toolview',
@@ -46,7 +46,6 @@ export const readImageToolview = {
         key: 'read_image',
         locale: NS,
         inject: toolFileInject(ctx),
-        children: { 'tool.call.images': { kind: 'single', scope: 'session' } },
       }, ReadImageRow))
   },
 }

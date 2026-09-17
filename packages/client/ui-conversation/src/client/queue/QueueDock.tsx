@@ -22,9 +22,31 @@ const QUEUE_TEXT_FACTS: Readonly<Partial<UserTextFacts>> = {
   trimWhitespace: true,
 }
 
-function textOf(content: InboxState['next-turn'][number]['content']): string | null {
-  if (!content.every(block => block.type === 'text')) return null
-  return extractTextContent(content)
+/** The row's text blocks joined — the value the inline editor pre-fills. */
+function editTextOf(content: InboxState['next-turn'][number]['content']): string {
+  return content
+    .filter(block => block.type === 'text')
+    .map(block => block.text)
+    .join('')
+}
+
+/**
+ * Replacement content for a row edit: the row's non-text blocks in stored
+ * position, followed by one text block unless the edited text is blank.
+ * @param content - the row's current content blocks.
+ * @param text - the edited text.
+ * @returns the replacement content, or null when a text-only row is being saved blank.
+ */
+function editContentOf(
+  content: InboxState['next-turn'][number]['content'],
+  text: string,
+): InboxState['next-turn'][number]['content'] | null {
+  const attachments = content.filter(block => block.type !== 'text')
+  if (attachments.length === 0 && text.trim() === '') return null
+  return [
+    ...attachments,
+    ...(text.trim() === '' ? [] : [{ type: 'text' as const, text }]),
+  ]
 }
 
 /** Queue operations injected by the session-scoped registration. */
@@ -171,14 +193,17 @@ export function QueueDock({
   }, [notify, updateQueue])
 
   const saveEdit = useCallback(async (): Promise<void> => {
-    if (editing === null || editing.text.trim() === '') return
+    if (editing === null) return
+    const row = queue.find(candidate => candidate.id === editing.id)
+    const content = row === undefined ? null : editContentOf(row.content, editing.text)
+    if (content === null) return
     await applyAction(
       editing.id,
-      { kind: 'edit', content: [{ type: 'text', text: editing.text }] },
+      { kind: 'edit', content },
       t('queue.editFailed'),
       cancelEdit,
     )
-  }, [applyAction, cancelEdit, editing, t])
+  }, [applyAction, cancelEdit, editing, queue, t])
   // Control clicks discard the reply, so the click handler itself returns nothing.
   const commitEdit = useCallback((): void => { void saveEdit() }, [saveEdit])
 
@@ -213,9 +238,8 @@ export function QueueDock({
         <ul id={listId} className={css.list} hidden={!listVisible}>
           {listVisible && queue.map((row) => {
             const attachments = queueAttachments(row.content)
-            const text = textOf(row.content)
+            const editInitial = editTextOf(row.content)
             // Disabled buttons fire no hover events, so these hints stay native titles.
-            const editHint = text === null ? t('queue.edit.unsupported') : undefined
             const steerHint = running ? undefined : t('queue.steer.unavailable')
             return (
               <li key={row.id} className={css.row}>
@@ -269,7 +293,7 @@ export function QueueDock({
                             type="button"
                             className={css.action}
                             aria-label={t('queue.save')}
-                            disabled={busy !== null || editing.text.trim() === ''}
+                            disabled={busy !== null || (row.content.every(block => block.type === 'text') && editing.text.trim() === '')}
                             onClick={() => { void saveEdit() }}
                           >
                             <IconCheckOutlineRegular size={14} />
@@ -290,15 +314,14 @@ export function QueueDock({
                     )
                     : (
                       <>
-                        <Tooltip portal label={t('queue.edit')} side="bottom" delayMs={500} disabled={text === null}>
+                        <Tooltip portal label={t('queue.edit')} side="bottom" delayMs={500}>
                           <button
                             type="button"
                             className={css.action}
                             aria-label={t('queue.edit')}
-                            title={editHint}
-                            disabled={busy !== null || text === null}
+                            disabled={busy !== null}
                             onClick={() => {
-                              if (text !== null) setEditing({ id: row.id, text, original: text })
+                              setEditing({ id: row.id, text: editInitial, original: editInitial })
                             }}
                           >
                             <IconEditOutlineRegular size={14} />
