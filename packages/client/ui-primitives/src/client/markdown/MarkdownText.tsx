@@ -14,11 +14,16 @@ import {
   collectReferenceTargets, createReferenceTargets, renderBlocks, renderFootnoteSection,
   wrapBlockChildren,
 } from './render.tsx'
-import type { MarkdownFileMentions, MarkdownLabels, MarkdownPathImages, MarkdownRenderContext, ReferenceTargets } from './render.tsx'
+import type {
+  MarkdownFileMentions, MarkdownHighlightRange, MarkdownLabels, MarkdownPathImages,
+  MarkdownRenderContext, ReferenceTargets,
+} from './render.tsx'
 import 'katex/dist/katex.min.css'
 import css from './MarkdownText.module.css'
 
-export type { MarkdownCodeLabels, MarkdownFileMentions, MarkdownLabels, MarkdownPathImages } from './render.tsx'
+export type {
+  MarkdownCodeLabels, MarkdownFileMentions, MarkdownHighlightRange, MarkdownLabels, MarkdownPathImages,
+} from './render.tsx'
 
 /** One settled full render: parse with math, resolve references, append the footnote section. */
 function renderSettled(
@@ -27,6 +32,7 @@ function renderSettled(
   fileMentions: MarkdownFileMentions | undefined,
   pathImages: MarkdownPathImages | undefined,
   omitHtml: boolean,
+  highlight: readonly MarkdownHighlightRange[] | undefined,
   textInteractionSource: boolean,
 ): ReactNode[] {
   const root = parseGfmWithMath(text)
@@ -38,6 +44,7 @@ function renderSettled(
     fileMentions,
     pathImages,
     omitHtml,
+    highlight,
     textInteractionSource,
     targets,
     footnoteOrder: [],
@@ -82,9 +89,11 @@ class StreamingRenderer {
    * Render the current accumulated text. Idempotent per text value, so React
    * may re-execute the calling render freely.
    * @param text - The full accumulated markdown source.
+   * @param highlight - Read-along ranges to mark; a throwaway renderer is
+   * used for these frames so the frozen-block cache cannot bake a stale mark.
    * @returns Frozen elements, re-rendered tail, and the footnote section.
    */
-  render(text: string): ReactNode[] {
+  render(text: string, highlight?: readonly MarkdownHighlightRange[]): ReactNode[] {
     if (text === this.lastText) return this.lastRendered
     const { frozen, tail, generation } = this.parser.update(text)
     if (generation !== this.generation) {
@@ -112,6 +121,7 @@ class StreamingRenderer {
         fileMentions: undefined,
         pathImages: undefined,
         omitHtml: this.omitHtml,
+        highlight,
         targets: frameTargets,
         footnoteOrder: this.frozenFootnoteOrder,
         footnoteCounts: this.frozenFootnoteCounts,
@@ -132,6 +142,7 @@ class StreamingRenderer {
       fileMentions: undefined,
       pathImages: undefined,
       omitHtml: this.omitHtml,
+      highlight,
       targets: frameTargets,
       footnoteOrder: [...this.frozenFootnoteOrder],
       footnoteCounts: new Map(this.frozenFootnoteCounts),
@@ -160,7 +171,10 @@ class StreamingRenderer {
  * identity discards the streaming render cache mid-message. `fileMentions`
  * links inline-code tokens its resolver recognizes as real files, and
  * `pathImages` rewrites image destinations that are local file paths into
- * displayable URLs its resolver vouches for. Those two vocabularies are the
+ * displayable URLs its resolver vouches for. `highlight` marks Markdown
+ * source ranges — the read-along sentence — in settled renders and, because
+ * the mark moves with playback, through a non-cached streaming pass while a
+ * read is active; it leaves the pinned DOM untouched when absent. Those two vocabularies are the
  * single streaming gate — they apply to settled renders only, because a
  * streaming message's vocabulary is not final and frozen cached elements
  * must not bake in handlers that could go stale. A surrounding
@@ -182,13 +196,14 @@ class StreamingRenderer {
  * absolute HTTP(S) images render directly.
  */
 export const MarkdownText = memo(function MarkdownText({
-  text, streaming = false, labels, fileMentions, pathImages, variant = 'body', omitHtml = false, textInteractionSource = false,
+  text, streaming = false, labels, fileMentions, pathImages, highlight, variant = 'body', omitHtml = false, textInteractionSource = false,
 }: {
   text: string
   streaming?: boolean
   labels: MarkdownLabels
   fileMentions?: MarkdownFileMentions | undefined
   pathImages?: MarkdownPathImages | undefined
+  highlight?: readonly MarkdownHighlightRange[] | undefined
   variant?: 'body' | 'compact'
   omitHtml?: boolean
   textInteractionSource?: boolean
@@ -198,14 +213,20 @@ export const MarkdownText = memo(function MarkdownText({
   const children = useMemo(() => {
     if (!streaming) {
       streamRef.current = null
-      return renderSettled(text, labels, fileMentions, pathImages, omitHtml, textInteractionSource)
+      return renderSettled(text, labels, fileMentions, pathImages, omitHtml, highlight, textInteractionSource)
+    }
+    if (highlight !== undefined) {
+      // Read-along highlighting moves as playback advances, and the
+      // incremental cache would freeze a stale mark inside earlier blocks;
+      // a throwaway renderer re-renders the whole growing text per frame.
+      return new StreamingRenderer(labels, omitHtml).render(text, highlight)
     }
     if (streamRef.current === null || streamLabelsRef.current !== labels || streamRef.current.omitHtml !== omitHtml) {
       streamRef.current = new StreamingRenderer(labels, omitHtml)
       streamLabelsRef.current = labels
     }
     return streamRef.current.render(text)
-  }, [text, streaming, labels, fileMentions, pathImages, omitHtml, textInteractionSource])
+  }, [text, streaming, labels, fileMentions, pathImages, omitHtml, highlight, textInteractionSource])
   return <div className={clsx(css.markdown, variant === 'compact' && css.compact)}
     data-text-interaction-source={textInteractionSource ? '' : undefined}
     data-markdown-variant={variant === 'compact' ? variant : undefined}
