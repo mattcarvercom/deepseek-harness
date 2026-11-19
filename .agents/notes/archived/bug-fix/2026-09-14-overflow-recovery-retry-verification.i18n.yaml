@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write
+2026-09-14-overflow-recovery-retry-verification.md: ac31366cd2f2605e4a5a2d74def0c5fd263e9568
+2026-09-14-overflow-recovery-retry-verification.zh.md: b5bae64a4bb0a5ba829c61a75bf0669a87964dd5

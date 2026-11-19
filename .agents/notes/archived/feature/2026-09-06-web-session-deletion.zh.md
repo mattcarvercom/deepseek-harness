@@ -1,6 +1,7 @@
 # Agent Note: Web 会话删除（持久、不可恢复）
 
 Status: implemented
+Archived: 2026-12-13
 
 [English](2026-09-06-web-session-deletion.md) | 中文
 

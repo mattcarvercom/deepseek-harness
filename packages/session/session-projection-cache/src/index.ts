@@ -127,6 +127,8 @@ export class SessionProjectionCache extends Service {
 
   private table?: KvTable<SessionId, CheckpointRecord>
   private readonly dirty = new Map<Session, DirtyState>()
+  /** In-flight checkpoint writes per Session; remove waits for these before deleting the row. */
+  private readonly writing = new Map<SessionId, Set<Promise<void>>>()
   /**
    * Per-session FIFO write chains: every durable row replacement (throttled,
    * mandatory, cold-read write-back) enqueues here, so {@link remove} can
@@ -219,6 +221,23 @@ export class SessionProjectionCache extends Service {
    * @returns resolution after durability and event emission.
    */
   async write(session: Session): Promise<void> {
+    const pending = this.performWrite(session)
+    const id = session.id
+    let set = this.writing.get(id)
+    if (set === undefined) {
+      set = new Set()
+      this.writing.set(id, set)
+    }
+    set.add(pending)
+    try {
+      await pending
+    } finally {
+      set.delete(pending)
+      if (set.size === 0) this.writing.delete(id)
+    }
+  }
+
+  private async performWrite(session: Session): Promise<void> {
     const snapshot = session.readonlyView().getStates()
     const rows: Record<string, { ver: number; seq: SessionSeqCursor; val: unknown }> = {}
     for (const [key, meta] of Object.entries(snapshot.meta)) {
@@ -260,6 +279,8 @@ export class SessionProjectionCache extends Service {
       this.markClean(live)
       this.dirty.delete(live)
     }
+    const pending = this.writing.get(id)
+    if (pending !== undefined) await Promise.allSettled([...pending])
     await this.requireTable().delete(id)
   }
   // --- write-behind (throttle + mandatory points) ---

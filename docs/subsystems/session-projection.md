@@ -346,9 +346,21 @@ checkpointRowsForHeader(header: SessionHeader, options?: CachedSnapshotOptions):
  * @returns resolution after durability and event emission.
  */
 async write(session: Session): Promise<void>
+
+/**
+ * Permanently delete one session's stored checkpoint row.
+ *
+ * Drops any pending write-behind state for the session, then queues the
+ * row deletion on the storage domain's write chain so it lands after every
+ * earlier put for that key. Callers dispose the owning agent before removing
+ * the row; a still-live session's row reappears only through the ordinary
+ * write path.
+ * @param id - the session whose row is deleted.
+ */
+async remove(id: SessionId): Promise<void>
 ```
 
-Types: [ReadonlySessionData](session.md) · [Session](session.md) · [SessionHeader](persistence.md)
+Types: [ReadonlySessionData](session.md) · [Session](session.md) · [SessionHeader](persistence.md) · [SessionId](core.md)
 
 Source: [`packages/session/session-projection-cache/src/index.ts`](../../packages/session/session-projection-cache/src/index.ts)
 

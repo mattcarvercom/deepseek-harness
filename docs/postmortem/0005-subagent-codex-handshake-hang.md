@@ -52,7 +52,7 @@ The report's post-publication facet — the child completes its turn and exits w
 - A published run that stays silent past the deadline fails with category `transport` and a detail that names the last observed frame or message; the failure stage pins whether the silence preceded or followed turn submission.
 - The Codex wire fails the run when a `turn/completed` references another thread or turn or arrives before the run submitted its turn, and reports — without failing — non-terminal frames that cannot belong to the run, through a provider diagnostic sink.
 - The run specs pin the trip, reset, disabled, and terminal-mismatch paths with exact diagnostic messages, and the real-product lanes pass unchanged.
-- The [run activity watchdog Agent Note](../../.agents/notes/implemented/feature/2026-09-15-subagent-run-activity-watchdog.md) records the design decision, and the [handshake deadline Agent Note](../../.agents/notes/implemented/feature/2026-09-15-codex-handshake-deadline.md) records its pre-publication sibling, including why the liveness observation uses the existing `waitForExit(signal?)` instead of a new subprocess seam method.
+- The [run activity watchdog Agent Note](../../.agents/notes/archived/feature/2026-09-15-subagent-run-activity-watchdog.md) records the design decision, and the [handshake deadline Agent Note](../../.agents/notes/archived/feature/2026-09-15-codex-handshake-deadline.md) records its pre-publication sibling, including why the liveness observation uses the existing `waitForExit(signal?)` instead of a new subprocess seam method.
 
 ## Lessons
 

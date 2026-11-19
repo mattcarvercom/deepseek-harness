@@ -52,7 +52,7 @@ Codex 提供方只在两个握手请求完成之后才发布运行，对象是�
 - 超过截止期限仍保持静默的发布后运行以类别 `transport` 失败，其细节指出最后观察到的帧或消息；失败阶段标明静默发生在轮次提交之前还是之后。
 - Codex wire 在 `turn/completed` 引用了另一线程或轮次、或在运行提交轮次之前到达时使运行失败，并通过提供方诊断接收器上报——但不失败——无法属于本运行的非终态帧。
 - 运行规格固定了触发、重置、禁用与终态不匹配路径，附带精确的诊断消息；真实产品通道保持不变并通过。
-- [运行活动看门狗 Agent Note](../../.agents/notes/implemented/feature/2026-09-15-subagent-run-activity-watchdog.zh.md) 记录设计决策，[握手截止 Agent Note](../../.agents/notes/implemented/feature/2026-09-15-codex-handshake-deadline.zh.md) 记录其发布前姊妹篇，包括为什么该观测使用现有的 `waitForExit(signal?)` 而不是新的 subprocess seam 方法。
+- [运行活动看门狗 Agent Note](../../.agents/notes/archived/feature/2026-09-15-subagent-run-activity-watchdog.md) 记录设计决策，[握手截止 Agent Note](../../.agents/notes/archived/feature/2026-09-15-codex-handshake-deadline.md) 记录其发布前姊妹篇，包括为什么该观测使用现有的 `waitForExit(signal?)` 而不是新的 subprocess seam 方法。
 
 ## 教训
 

@@ -1,6 +1,7 @@
 # Agent Note: Subagent run activity watchdog
 
 Status: implemented
+Archived: 2026-12-13
 
 English | [中文](2026-09-15-subagent-run-activity-watchdog.zh.md)
 

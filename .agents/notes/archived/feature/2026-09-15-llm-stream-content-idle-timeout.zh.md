@@ -1,6 +1,7 @@
 # Agent Note: LLM 流内容空闲截止
 
 Status: implemented
+Archived: 2026-12-13
 
 [English](2026-09-15-llm-stream-content-idle-timeout.md) | 中文
 

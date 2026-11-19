@@ -1,6 +1,7 @@
 # Agent Note: LLM stream content-idle deadline
 
 Status: implemented
+Archived: 2026-12-13
 
 English | [中文](2026-09-15-llm-stream-content-idle-timeout.zh.md)
 
