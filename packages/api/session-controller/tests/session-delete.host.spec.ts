@@ -9,7 +9,9 @@
 
 import { describe, expect, it, vi } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
-import SessionStore, { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
+import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
+import SessionStore from '@deepseek-ai/dsh-session-store'
+import { createLiveSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import AgentRegistry from '@deepseek-ai/dsh-agent'
 import type { Agent, AgentHandle, CreateAgentOptions } from '@deepseek-ai/dsh-agent'
@@ -41,6 +43,7 @@ interface Doubles {
 async function composed(metas: SessionHeader[] = []): Promise<{ ctx: Context; doubles: Doubles }> {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
+  await ctx.plugin(MemorySessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(AgentRegistry)
   const listed = [...metas]
@@ -69,10 +72,12 @@ async function composed(metas: SessionHeader[] = []): Promise<{ ctx: Context; do
   } as never)
   const disposals = new Map<SessionId, ReturnType<typeof vi.fn>>()
   ctx.agents.setFactory({
+    createFromData: () => Promise.reject(new Error('unexpected createFromData')),
     createAgent: async (_ownerCtx: Context, options: CreateAgentOptions): Promise<AgentHandle> => {
       // The caller-bound owner context carries no `sessions` inject here; the
       // fixture's own registry is the store both create and register use.
-      const session = ctx.sessions.create(options.sessionId, {
+      const session = await createLiveSession(ctx, {
+        id: options.sessionId,
         ...options.meta === undefined ? {} : { meta: options.meta },
       })
       const agent = { id: session.id, session, status: 'idle', ctx } as Agent

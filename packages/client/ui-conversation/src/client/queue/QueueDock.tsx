@@ -191,7 +191,8 @@ export function QueueDock({ useSession, useProjection, updateQueue, notify, load
     if (editing === null) return
     const row = queue.find(candidate => candidate.id === editing.id)
     const content = row === undefined ? null : editContentOf(row.content, editing.text)
-    if (content === null) return    if (await applyAction(
+    if (content === null) return
+    if (await applyAction(
       editing.id,
       { kind: 'edit', content },
       t('queue.editFailed'),

@@ -965,7 +965,7 @@ describe('SessionProjectionCache summary reads', () => {
 describe('SessionProjectionCache row deletion', () => {
   it('remove destroys the stored row of a cold session and is a no-op for an unknown id', async () => {
     const { ctx, root } = await harness()
-    const session = ctx.sessions.create(brandString<SessionId>('cold-remove'))
+    const session = await createLiveSession(ctx, { id: brandString<SessionId>('cold-remove') })
     mark(session, ['a'])
     endTurn(session)
     await vi.waitFor(async () => {
@@ -983,7 +983,7 @@ describe('SessionProjectionCache row deletion', () => {
   it('remove awaits an in-flight row replacement, which therefore lands before the row deletion', async () => {
     const { ctx, root } = await harness()
     const cache = ctx.sessionProjectionCache
-    const session = ctx.sessions.create(brandString<SessionId>('chain-remove'))
+    const session = await createLiveSession(ctx, { id: brandString<SessionId>('chain-remove') })
     // Let the creation write settle so the gate installed below only sees
     // the explicit write's put.
     await vi.waitFor(async () => {
@@ -1015,7 +1015,7 @@ describe('SessionProjectionCache row deletion', () => {
 
   it('remove of a live session kills its pending write-behind state; the next mandatory point re-lands the row', async () => {
     const { ctx, root } = await harness({ config: { writeEveryEvents: 100, writeIntervalMs: 25 } })
-    const session = ctx.sessions.create(brandString<SessionId>('live-remove'))
+    const session = await createLiveSession(ctx, { id: brandString<SessionId>('live-remove') })
     await vi.waitFor(async () => {
       expect((await storedRows(root, session.id))?.['cache-test/marks']?.seq).toBe(-1)
     }, { timeout: 5_000 })

@@ -28,9 +28,9 @@ import type {
   StreamChunk,
   TokenUsage,
 } from '@deepseek-ai/dsh-llm'
-import { type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
+import { type Session, type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
 import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
-import SessionStore, { type Session } from '@deepseek-ai/dsh-session-store'
+import SessionStore from '@deepseek-ai/dsh-session-store'
 import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import type { ProjectionCheckpoint } from '@deepseek-ai/dsh-session-projection'
@@ -97,6 +97,12 @@ function createContext(contextWindow = 1_000): Context {
   void new TokenMeter(ctx)
   ctx.llm.registerAdapter([MODEL, 'actual', 'unlisted-provider'], new ContextAdapter(contextWindow))
   return ctx
+}
+
+async function unpublishedSession(_ctx: Context, id: SessionId): Promise<SessionInterface> {
+  const memory = new Context()
+  await memory.plugin(MemorySessionDataService)
+  return await createUnpublishedSession(memory, { id })
 }
 
 function agent(session: SessionInterface, model?: string): Agent {
@@ -2393,7 +2399,7 @@ describe('automatic listener and loader composition', () => {
       headroomTokens: 0,
       maxTokens: 200,
     })
-    const session = Session.create(brandString<SessionId>('pruned-text'))
+    const session = await unpublishedSession(ctx, brandString<SessionId>('pruned-text'))
     const callId = brandString<ToolCallId>('pruned-text')
     session.append('turn/start', { turn: 1 })
     session.append('step/start', { turn: 1, step: 1 })
@@ -2452,7 +2458,9 @@ describe('automatic listener and loader composition', () => {
       thresholdRatio: 1,
       retainTokens: 900,
     })
-    const session = conversation(3)
+    const memory = new Context()
+    await memory.plugin(MemorySessionDataService)
+    const session = await conversation(memory, 3)
 
     expect(await recover(ctx, agent(session, MODEL), overflow())).toBe(true)
     expect(session.surface.replaceGeneration).toBe(1)
@@ -2465,7 +2473,9 @@ describe('automatic listener and loader composition', () => {
       thresholdRatio: 0.5,
       retainTokens: 5_000,
     })
-    const session = conversation(3)
+    const memory = new Context()
+    await memory.plugin(MemorySessionDataService)
+    const session = await conversation(memory, 3)
 
     expect(await recover(ctx, agent(session, MODEL), overflow())).toBe(true)
     expect(session.surface.replaceGeneration).toBe(1)
@@ -2774,7 +2784,7 @@ describe('route-priced image pressure', () => {
 
   /** Closed short-text turns whose user messages each carry one image. */
   async function imageConversation(ctx: Context, turns = 4): Promise<Session> {
-    const session = await createUnpublishedSession(ctx, { id: brandString<SessionId>(`image-dense-${turns}`) })
+    const session = await unpublishedSession(ctx, brandString<SessionId>(`image-dense-${turns}`))
     for (let turn = 1; turn <= turns; turn += 1) {
       session.append('turn/start', { turn })
       session.append('user/message', createUserMessage({

@@ -1,7 +1,8 @@
 import { memo, useCallback, useMemo } from 'react'
 import type { InjectFace, PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { ChatFileMentions, ChatNodeViewProps, TurnTailOwnerProps } from '../contract/slots.ts'
-import type { ChatTextHighlight } from '../contract/store.ts'import { AssistantMarkdown } from './AssistantMarkdown.tsx'
+import type { ChatTextHighlight } from '../contract/store.ts'
+import { AssistantMarkdown } from './AssistantMarkdown.tsx'
 import css from './AssistantNodeView.module.css'
 
 /** Business readers owned by the assistant renderer's existing Slot registration. */

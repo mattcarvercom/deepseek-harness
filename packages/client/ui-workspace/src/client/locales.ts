@@ -73,7 +73,6 @@ export const zh = {
   'menu.archiveSession': '归档会话',
   'menu.unarchiveSession': '取消归档',
   'menu.deleteSession': '删除会话',
-||||||| /tmp/opencode/merge/base
   'menu.archiveAllSessions': '归档所有会话',
   'toast.workspaceSessionsArchived.one': '已归档 {n} 个会话',
   'toast.workspaceSessionsArchived.other': '已归档 {n} 个会话',
@@ -223,7 +222,6 @@ export const en = {
   'menu.archiveSession': 'Archive session',
   'menu.unarchiveSession': 'Unarchive session',
   'menu.deleteSession': 'Delete session',
-||||||| /tmp/opencode/merge/base
   'menu.archiveAllSessions': 'Archive all sessions',
   'toast.workspaceSessionsArchived.one': 'Archived {n} session',
   'toast.workspaceSessionsArchived.other': 'Archived {n} sessions',
@@ -370,7 +368,6 @@ export const ja = {
   'menu.archiveSession': 'セッションをアーカイブ',
   'menu.unarchiveSession': 'セッションのアーカイブを解除',
   'menu.deleteSession': 'セッションを削除',
-||||||| /tmp/opencode/merge/base
   'menu.archiveAllSessions': 'すべてのセッションをアーカイブ',
   'toast.workspaceSessionsArchived.one': '{n} 件のセッションをアーカイブしました',
   'toast.workspaceSessionsArchived.other': '{n} 件のセッションをアーカイブしました',
@@ -517,7 +514,6 @@ export const es = {
   'menu.archiveSession': 'Sesión de archivo',
   'menu.unarchiveSession': 'Desarchivar sesión',
   'menu.deleteSession': 'Eliminar sesión',
-||||||| /tmp/opencode/merge/base
   'menu.archiveAllSessions': 'Archivar todas las sesiones',
   'toast.workspaceSessionsArchived.one': 'Se archivó {n} sesión',
   'toast.workspaceSessionsArchived.other': 'Se archivaron {n} sesiones',
@@ -664,7 +660,6 @@ export const fr = {
   'menu.archiveSession': "Séance d'archivage",
   'menu.unarchiveSession': 'Session de désarchivage',
   'menu.deleteSession': 'Supprimer la session',
-||||||| /tmp/opencode/merge/base
   'menu.archiveAllSessions': 'Archiver toutes les sessions',
   'toast.workspaceSessionsArchived.one': '{n} session archivée',
   'toast.workspaceSessionsArchived.other': '{n} sessions archivées',
@@ -811,7 +806,6 @@ export const de = {
   'menu.archiveSession': 'Archivsitzung',
   'menu.unarchiveSession': 'Sitzung dearchivieren',
   'menu.deleteSession': 'Sitzung löschen',
-||||||| /tmp/opencode/merge/base
   'menu.archiveAllSessions': 'Alle Sitzungen archivieren',
   'toast.workspaceSessionsArchived.one': '{n} Sitzung archiviert',
   'toast.workspaceSessionsArchived.other': '{n} Sitzungen archiviert',
@@ -958,7 +952,6 @@ export const ru = {
   'menu.archiveSession': 'Архив сеанса',
   'menu.unarchiveSession': 'Разархивировать сеанс',
   'menu.deleteSession': 'Удалить сеанс',
-||||||| /tmp/opencode/merge/base
   'menu.archiveAllSessions': 'Архивировать все сеансы',
   'toast.workspaceSessionsArchived.one': 'Заархивировано сеансов: {n}',
   'toast.workspaceSessionsArchived.other': 'Заархивировано сеансов: {n}',
@@ -1105,7 +1098,6 @@ export const pt = {
   'menu.archiveSession': 'Sessão de arquivamento',
   'menu.unarchiveSession': 'Desarquivar sessão',
   'menu.deleteSession': 'Excluir sessão',
-||||||| /tmp/opencode/merge/base
   'menu.archiveAllSessions': 'Arquivar todas as sessões',
   'toast.workspaceSessionsArchived.one': '{n} sessão arquivada',
   'toast.workspaceSessionsArchived.other': '{n} sessões arquivadas',
