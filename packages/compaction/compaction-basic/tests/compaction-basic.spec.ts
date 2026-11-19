@@ -2366,7 +2366,7 @@ describe('automatic listener and loader composition', () => {
       headroomTokens: 0,
       maxTokens: 200,
     })
-    const session = Session.create(brandString<SessionId>('pruned-text'))
+    const session = await createDetachedSession(ctx, { id: brandString<SessionId>('pruned-text') })
     const callId = brandString<ToolCallId>('pruned-text')
     session.append('turn/start', { turn: 1 })
     session.append('step/start', { turn: 1, step: 1 })
@@ -2425,7 +2425,7 @@ describe('automatic listener and loader composition', () => {
       thresholdRatio: 1,
       retainTokens: 900,
     })
-    const session = conversation(3)
+    const session = await conversation(ctx, 3)
 
     expect(await recover(ctx, agent(session, MODEL), overflow())).toBe(true)
     expect(session.surface.replaceGeneration).toBe(1)
@@ -2438,7 +2438,7 @@ describe('automatic listener and loader composition', () => {
       thresholdRatio: 0.5,
       retainTokens: 5_000,
     })
-    const session = conversation(3)
+    const session = await conversation(ctx, 3)
 
     expect(await recover(ctx, agent(session, MODEL), overflow())).toBe(true)
     expect(session.surface.replaceGeneration).toBe(1)

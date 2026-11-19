@@ -1,6 +1,7 @@
 # Agent Note: Per-request deadline on the JSON-RPC line transport
 
 Status: implemented
+Archived: 2026-12-13
 
 English | [中文](2026-09-15-jsonrpc-request-deadline.zh.md)
 

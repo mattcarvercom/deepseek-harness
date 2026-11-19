@@ -1,6 +1,7 @@
 # Agent Note: JSON-RPC 行传输的每请求截止时间
 
 Status: implemented
+Archived: 2026-12-13
 
 [English](2026-09-15-jsonrpc-request-deadline.md) | 中文
 

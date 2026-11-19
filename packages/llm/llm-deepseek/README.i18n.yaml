@@ -21,8 +21,8 @@
   en: 6850d08bc091ad23
   zh: 2906e6cf1dfed6ce
 /deepseek-ai-dsh-llm-deepseek/use-this-package/minimal-configuration:
-  en: 6831ed97c9973e2e
-  zh: a8044f87791fd568
+  en: 8e00b8493b017c02
+  zh: 222262e93532a9fe
 /deepseek-ai-dsh-llm-deepseek/use-this-package/endpoint-and-wire-format:
   en: 2cbb7da28f41aa98
   zh: 3ecb9d17c7e77a03
@@ -33,23 +33,23 @@
   en: baab62ea4b39b382
   zh: d00aca9dde9383bb
 /deepseek-ai-dsh-llm-deepseek/use-this-package/dynamic-configuration:
-  en: 49290fc5647136b4
-  zh: 96fa9ce0f9e83c13
+  en: 642da8f60ec0ac98
+  zh: 8db5b15224ef0376
 /deepseek-ai-dsh-llm-deepseek/use-this-package/provider-specific-request-fields:
   en: 06e9ca698d0b40be
   zh: 9086f169df3bff54
 /deepseek-ai-dsh-llm-deepseek/use-this-package/failures-and-recovery:
-  en: 108a7f6d6517b43b
-  zh: b14eb0e81f6914c4
+  en: 890489aa8633ca12
+  zh: 3f83142822f51480
 /deepseek-ai-dsh-llm-deepseek/understand-the-implementation:
   en: 1598ac8a8bb9b6bf
   zh: fdd089c5ae7722cd
 /deepseek-ai-dsh-llm-deepseek/understand-the-implementation/design-philosophy:
-  en: 829203c4c282dc46
-  zh: e05dada4a1420a95
+  en: d5c25e8a8fb5ad41
+  zh: 767b42e9d3851279
 /deepseek-ai-dsh-llm-deepseek/understand-the-implementation/source-map:
-  en: 584698e2c7686997
-  zh: 2aed9608d5317d7b
+  en: de5f0c6364f0c707
+  zh: 2986db7d7003990a
 /deepseek-ai-dsh-llm-deepseek/understand-the-implementation/wire-flow:
   en: fcdac7b4f02440d7
   zh: 0f6c5ef8fe527e31

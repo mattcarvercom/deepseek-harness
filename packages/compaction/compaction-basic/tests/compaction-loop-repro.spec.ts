@@ -156,7 +156,7 @@ class PersistentOverflowAdapter extends OverflowRecoveryAdapter {
     const trailing = options.messages.at(-1)?.content
       .map(block => (block.type === 'text' ? block.text : ''))
       .join('') ?? ''
-    if (trailing.includes('acting as a compaction engine')) {
+    if (trailing.includes('CONTEXT CHECKPOINT COMPACTION')) {
       this.summaryRequests.push(options)
       yield { type: 'block-start', index: 0, blockType: 'text' }
       yield { type: 'block-end', index: 0, block: { type: 'text', text: 'RECOVERY CHECKPOINT' } }
@@ -569,9 +569,9 @@ describe('context-overflow recovery across the real loop and compaction-basic', 
     })
 
     try {
-      const { agent } = await ctx.agentLoop.createAgent(ctx, {
+      const { agent } = await ctx.agents.create({
         sessionId: brandString<SessionId>('overflow-unfixable'),
-        seed: overflowHistorySeed(),
+        seed: await overflowHistorySeed(fixtureCtx),
         agentOptions: {
           provider: 'unconfigured-agent-fallback',
           model: 'unconfigured-agent-fallback',

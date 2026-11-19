@@ -1,6 +1,7 @@
 # Agent Note: Codex 发布前握手截止时间
 
 Status: implemented
+Archived: 2026-12-13
 
 [English](2026-09-15-codex-handshake-deadline.md) | 中文
 

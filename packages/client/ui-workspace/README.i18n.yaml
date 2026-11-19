@@ -9,13 +9,8 @@
   en: fb4e0030003ca90e
   zh: a0febd5bc0e8907f
 /deepseek-ai-dsh-client-ui-workspace/summary:
-<<<<<<< HEAD
-  en: 4da23e0757d7d72f
-  zh: c33c49723a16c411
-=======
-  en: 6b4eb101b12b6830
-  zh: 342ff046791ca618
->>>>>>> 79350c751 (feat(session): delete sessions from the web GUI)
+  en: e3139c92e9fba469
+  zh: cd1b499c4f051c5d
 /deepseek-ai-dsh-client-ui-workspace/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
@@ -77,8 +72,8 @@
   en: ca75c51c89c2c9b0
   zh: de54f3467ef3b9be
 /deepseek-ai-dsh-client-ui-workspace/known-limitations-and-deferred-work:
-  en: 8ced56799be83641
-  zh: 9a0b78e8eb75ccb0
+  en: 6444b519fece62a5
+  zh: 9ccee25e4744308c
 /deepseek-ai-dsh-client-ui-workspace/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

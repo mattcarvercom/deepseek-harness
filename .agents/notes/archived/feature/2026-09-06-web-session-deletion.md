@@ -1,6 +1,7 @@
 # Agent Note: Web session deletion (durable, unrecoverable)
 
 Status: implemented
+Archived: 2026-12-13
 
 English | [中文](2026-09-06-web-session-deletion.zh.md)
 
