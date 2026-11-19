@@ -2435,7 +2435,7 @@ describe('plugin registration and config', () => {
       baseURL: 'http://127.0.0.1:1',
       streamContentIdleTimeoutMs: 0,
     })
-    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'DeepSeek' }])
+    expect(ctx.llm.listProviders()).toEqual([{ id: 'deepseek-official', name: 'DeepSeek API' }])
   })
 
   it('validates Files API timeout bounds independently of the stream idle deadline', async () => {

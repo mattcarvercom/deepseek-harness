@@ -11,11 +11,7 @@ Desktop product events use the optional [product analytics service](../product-a
 
 ## Summary
 
-<<<<<<< HEAD
-This package lets users browse grouped or flat Session lists, choose a Workspace for a new Session, and manage Workspaces and Sessions through add, rename, reorder, search, fork, archive, and Workspace deletion; the Session row menu and its hover buttons are slot lists that client plugins extend. Pending interactions appear as warning dots, and subagent- and side-origin Sessions remain hidden. An idle, unarchived Session row with active scheduled tasks shows a clock mark, and its hover card lists those tasks. Canonically distinct folder paths remain separate Workspaces. Adding a Workspace requires a composed directory picker; without one, adding is unavailable.
-=======
-This package lets users browse grouped or flat Session lists, choose a Workspace for a new Session, and manage Workspaces and Sessions through add, rename, reorder, search, fork, archive, session deletion, and Workspace deletion; the Session row menu and its hover buttons are slot lists that client plugins extend. Pending interactions appear as warning dots, and subagent-origin Sessions remain hidden. An idle, unarchived Session row with active scheduled tasks shows a clock mark, and its hover card lists those tasks. Canonically distinct folder paths remain separate Workspaces. Adding a Workspace requires a composed directory picker; without one, adding is unavailable.
->>>>>>> 79350c751 (feat(session): delete sessions from the web GUI)
+This package lets users browse grouped or flat Session lists, choose a Workspace for a new Session, and manage Workspaces and Sessions through add, rename, reorder, search, fork, archive, session deletion, and Workspace deletion; the Session row menu and hover buttons are slot lists that client plugins extend. Pending interactions appear as warning dots, and subagent- and side-origin Sessions remain hidden. An idle, unarchived Session row with active scheduled tasks shows a clock mark, and its hover card lists those tasks. Canonically distinct folders remain separate Workspaces. Adding a Workspace requires a composed directory picker; without one, adding is unavailable.
 
 ## Table of Contents
 
@@ -294,18 +290,11 @@ None; this package neither assembles nor sends a provider request.
 <a id="known-limitations-and-deferred-work"></a>
 
 
-<<<<<<< HEAD
-These limits cover search, navigation, archival, fork placement, and folder selection.
+These limits cover search, navigation, archival, fork placement, Session deletion, and folder selection.
 
 - **No fuzzy content search or event deep links** — the content backend uses literal token/phrase matching, and selecting a result opens the Session rather than the matching event.
 - **A new Session can appear under Ungrouped briefly** — the Host announces a Session it creates in a Workspace before the Workspace membership change, and the two streams reach the Client in either order, so a fork or new Session can show under Ungrouped until its membership arrives. A fork row can likewise appear at the end of its group before this browser saves its position.
-- **No Session deletion** — sessions can be archived but never deleted; archived rows stay recoverable in place through the archived view filter and the search results' unarchive action, and Workspace registration deletion does not delete Sessions.
-=======
-These limits cover search, navigation, archival, folder selection, and Session deletion.
-
-- **No fuzzy content search or event deep links** — the content backend uses literal token/phrase matching, and selecting a result opens the Session rather than the matching event.
 - **Session deletion is explicit and unrecoverable** — the row menu's Delete session action asks the Host to destroy the stored log after one confirmation; archiving stays the recoverable alternative, and Workspace registration deletion still only ungroups Sessions.
->>>>>>> 79350c751 (feat(session): delete sessions from the web GUI)
 - **Pending user interaction is not aggregated into collapsed groups** — a waiting row inside a collapsed group lights no group-header indicator and becomes visible only after that group is expanded.
 - **Tree keyboard navigation is incomplete** — Workspace and search-result rows do not accept Tab focus, and the browser tree does not implement arrow-key navigation.
 - **Native folder selection depends on the local Host carrier** — under the `-native` composition, in-process or remote browser deployments cannot open a local operating-system dialog; remote-capable picking is the `-browse` composition's in-app flow.

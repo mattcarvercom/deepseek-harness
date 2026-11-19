@@ -1,13 +1,8 @@
 import { describe, expect, it } from 'vitest'
-<<<<<<< HEAD
-import { extractMarkdownPlainText } from '@deepseek-ai/dsh-client-ui-primitives/client'
-=======
 import {
   extractMarkdownPlainText, extractMarkdownPlainTextSegments,
   type MarkdownPlainTextProjection,
-} from '@deepseek-ai/dsh-client-ui-primitives'
->>>>>>> 79350c751 (feat(session): delete sessions from the web GUI)
-
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 const MARKDOWN = [
   '# Release notes',
   '',

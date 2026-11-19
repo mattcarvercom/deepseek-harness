@@ -1,10 +1,5 @@
-<<<<<<< HEAD
-import { memo } from 'react'
-import type { InjectFace, PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots/client'
-=======
 import { memo, useCallback } from 'react'
-import type { InjectFace, PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots'
->>>>>>> 79350c751 (feat(session): delete sessions from the web GUI)
+import type { InjectFace, PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { ChatNodeViewProps, PerformanceUsageInjected, TurnTailOwnerProps } from '../contract/slots.ts'
 import type { ChatTextHighlight } from '../contract/store.ts'
 import { MessageIconActions } from './MessageIconActions.tsx'
