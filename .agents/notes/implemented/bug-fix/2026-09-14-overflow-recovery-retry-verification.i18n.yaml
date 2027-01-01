@@ -1,6 +1,22 @@
-# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
-# side as of the last confirmed-consistent state. Both languages carry equal authority;
-# after editing either side, bring the other along and re-record with:
+# Bilingual-pair consistency record for 2026-09-14-overflow-recovery-retry-verification.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/bug-fix/2026-09-14-overflow-recovery-retry-verification.md
-2026-09-14-overflow-recovery-retry-verification.md: 554071bdae2693bac6845b2d532cae81acc8e8d6
-2026-09-14-overflow-recovery-retry-verification.zh.md: f259c236e8727fd76266a96b6a868b2d40f5af70
+/agent-note-verify-context-overflow-compaction-actually-fits-before-retrying:
+  en: 66d08257005b7e72
+  zh: fac37294fdde29b6
+/agent-note-verify-context-overflow-compaction-actually-fits-before-retrying/problem:
+  en: 830731cacd195769
+  zh: dbf63380487a81a8
+/agent-note-verify-context-overflow-compaction-actually-fits-before-retrying/decision:
+  en: b64d6bcec783d81e
+  zh: 2f50699b75235ce9
+/agent-note-verify-context-overflow-compaction-actually-fits-before-retrying/alternatives-considered:
+  en: 1d0a4d731aa1d9f2
+  zh: f71ccc999628b0da
+/agent-note-verify-context-overflow-compaction-actually-fits-before-retrying/consequences:
+  en: 2ddf2af2fa95d30c
+  zh: 90118e61c382fe70
+/agent-note-verify-context-overflow-compaction-actually-fits-before-retrying/testing:
+  en: 77494ee044bb6536
+  zh: b70228e7be26bf46
